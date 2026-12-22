@@ -6,6 +6,17 @@ All notable changes to `phil/usage-meter-bundle` will be documented in this file
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
 
+## 0.1.4-alpha - 2026-12-22
+
+### Changed
+
+- The development requirements take `phil/commerce-subscription-bundle` 0.4, the minor version released with it, and no
+  earlier one.
+
+### Security
+
+- Requires `phil/rate-limit-bundle` 0.3.3-alpha, its latest security release; earlier versions are no longer accepted.
+
 ## 0.1.3-alpha - 2026-12-16
 
 ### Changed

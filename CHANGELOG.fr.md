@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=d4877669f7361c9ebeb8a9d1e4c3b6e84b99a0054e8d44ff7f0352117ea52044 -->
+<!-- phil-dev source-sha256=608be530a88d1ddf26cd8096feb9306da558f21ddf7d651f031d21d010ad51b4 -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,18 @@
 Tous les changements notables de `phil/usage-meter-bundle` sont consignés dans ce fichier.
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.1.4-alpha - 2026-12-22
+
+### Modifié
+
+- Les dépendances de développement prennent `phil/commerce-subscription-bundle` 0.4, la version mineure qui sort avec
+  lui, et aucune plus ancienne.
+
+### Sécurité
+
+- Exige `phil/rate-limit-bundle` 0.3.3-alpha, son dernier correctif de sécurité ; les versions antérieures ne sont plus
+  acceptées.
 
 ## 0.1.3-alpha - 2026-12-16
 
