@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=608be530a88d1ddf26cd8096feb9306da558f21ddf7d651f031d21d010ad51b4 -->
+<!-- phil-dev source-sha256=c807f512cb6bdeaa56c3f0b8076ddcbc3418b89fef0fc0751e7be3571e8086e6 -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,24 @@
 Tous les changements notables de `phil/usage-meter-bundle` sont consignés dans ce fichier.
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.1.5-alpha - 2026-12-26
+
+### Modifié
+
+- Accepte `phil/safe-http` 0.6, la version mineure qu'ouvre sa branche principale, ainsi que 0.5.1.
+- Exige `phil/usage-meter` 0.1.1-alpha ; les versions antérieures ne sont plus acceptées.
+
+### Sécurité
+
+- Un limiteur avec `idempotency_key` lisait en entier le corps d'une requête portant l'en-tête `Idempotency-Key` avant de
+  regarder le quota, si long soit-il. Le corps est maintenant lu jusqu'à `idempotency_max_body`, un réglage de chaque
+  limiteur, 10 Mio par défaut et 64 Mio au plus ; un corps plus long reçoit un 413 et n'est pas compté (audit P-63).
+- Exige `phil/safe-http` 0.5.1-alpha, et `phil/rate-limit-bundle` 0.4 : avec une version antérieure, le 413 et le 400
+  d'une clé mal formée étaient pris pour une panne du stockage, et `on_store_failure: allow` laissait passer la requête
+  sans la compter.
+- Refuse `phil/commerce-subscription-bundle` avant la 0.5.0-alpha quand il est installé : les versions antérieures
+  passaient un cadeau de plusieurs périodes à un palier supérieur pour le prix d'une seule.
 
 ## 0.1.4-alpha - 2026-12-22
 
