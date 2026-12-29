@@ -6,6 +6,15 @@ All notable changes to `phil/usage-meter-bundle` will be documented in this file
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
 
+## 0.1.6-alpha - 2026-12-29
+
+### Security
+
+- Requires `phil/usage-meter` 0.2, and no longer accepts the versions before it, where MySQL counted two accounts whose
+  identifiers differ by case or accents on one counter. Run its migration on MySQL and MariaDB.
+- Refuses `phil/commerce-subscription-bundle` before 0.6: on MySQL and MariaDB, the subscription of `Ann` was found
+  for `ann`. Run its migration on MySQL and MariaDB.
+
 ## 0.1.5-alpha - 2026-12-26
 
 ### Changed
